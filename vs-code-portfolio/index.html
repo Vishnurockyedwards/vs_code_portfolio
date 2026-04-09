@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vishnu Anand — VS Code themed portfolio. CSE (AI/ML) student at Manipal University Jaipur." />
+  <meta name="author" content="Vishnu Anand" />
+  <title>Vishnu Anand — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== TITLE BAR ===== -->
+  <div class="title-bar">
+    <div class="title-left">
+      <i class="fa-brands fa-windows"></i>
+      <span class="menu-item">File</span>
+      <span class="menu-item">Edit</span>
+      <span class="menu-item">Selection</span>
+      <span class="menu-item">View</span>
+      <span class="menu-item">Go</span>
+      <span class="menu-item">Run</span>
+      <span class="menu-item">Terminal</span>
+      <span class="menu-item">Help</span>
+    </div>
+    <div class="title-center">Vishnu Anand — Portfolio — Visual Studio Code</div>
+    <div class="title-right">
+      <i class="fa-regular fa-window-minimize"></i>
+      <i class="fa-regular fa-square"></i>
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+  </div>
+
+  <!-- ===== MAIN BODY ===== -->
+  <div class="main">
+    <!-- Activity Bar -->
+    <aside class="activity-bar">
+      <div class="ab-top">
+        <div class="ab-icon active" data-view="explorer" title="Explorer (Ctrl+Shift+E)"><i class="fa-solid fa-copy"></i></div>
+        <div class="ab-icon" data-view="search" title="Search (Ctrl+Shift+F)"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="ab-icon" data-view="scm" title="Source Control (Ctrl+Shift+G)"><i class="fa-solid fa-code-branch"></i></div>
+        <div class="ab-icon" data-view="run" title="Run and Debug (Ctrl+Shift+D)"><i class="fa-solid fa-play"></i></div>
+        <div class="ab-icon" data-view="extensions" title="Extensions (Ctrl+Shift+X)"><i class="fa-solid fa-cubes"></i></div>
+      </div>
+      <div class="ab-bottom">
+        <div class="ab-icon" id="accountsBtn" title="Accounts"><i class="fa-regular fa-user"></i></div>
+        <div class="ab-icon" id="settingsBtn" title="Manage"><i class="fa-solid fa-gear"></i></div>
+      </div>
+    </aside>
+
+    <!-- Accounts dropdown -->
+    <div class="account-menu" id="accountMenu">
+      <div class="acc-header">
+        <div class="acc-avatar">VA</div>
+        <div>
+          <div class="acc-name">Vishnu Anand</div>
+          <div class="acc-email">vishnuanandchiraura@gmail.com</div>
+        </div>
+      </div>
+      <div class="cm-sep"></div>
+      <div class="acc-status">
+        <span class="acc-dot"></span>
+        <span>Online · open to opportunities</span>
+      </div>
+      <div class="cm-sep"></div>
+      <div class="cm-item" data-acc="github"><i class="fa-brands fa-github"></i> View GitHub Profile</div>
+      <div class="cm-item" data-acc="linkedin"><i class="fa-brands fa-linkedin"></i> Open LinkedIn</div>
+      <div class="cm-item" data-acc="leetcode"><i class="fa-solid fa-code"></i> LeetCode (500+ solved)</div>
+      <div class="cm-item" data-acc="email"><i class="fa-regular fa-envelope"></i> Send Email</div>
+      <div class="cm-sep"></div>
+      <div class="cm-item" data-acc="resume"><i class="fa-regular fa-file-lines"></i> Download Resume</div>
+      <div class="cm-item" data-acc="copy"><i class="fa-regular fa-copy"></i> Copy Email Address</div>
+      <div class="cm-sep"></div>
+      <div class="cm-item disabled">Sign out</div>
+    </div>
+
+    <!-- Settings dropdown -->
+    <div class="account-menu" id="settingsMenu">
+      <div class="cm-item" data-set="open"><i class="fa-solid fa-sliders"></i> Settings <span class="cm-key">Ctrl+,</span></div>
+      <div class="cm-item" data-set="palette"><i class="fa-solid fa-terminal"></i> Command Palette <span class="cm-key">Ctrl+Shift+P</span></div>
+      <div class="cm-item" data-set="shortcuts"><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</div>
+      <div class="cm-sep"></div>
+      <div class="cm-item" data-set="theme"><i class="fa-solid fa-palette"></i> Color Theme <span class="cm-key">Ctrl+K Ctrl+T</span></div>
+      <div class="cm-item" data-set="zen"><i class="fa-solid fa-eye"></i> Toggle Zen Mode</div>
+      <div class="cm-sep"></div>
+      <div class="cm-item" data-set="about"><i class="fa-regular fa-circle-question"></i> About</div>
+    </div>
+
+    <!-- Sidebar (multi-view) -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- EXPLORER VIEW -->
+      <div class="sb-view active" data-view="explorer">
+        <div class="sb-header">
+          <span>EXPLORER</span>
+          <div class="sb-actions">
+            <i class="fa-solid fa-file-circle-plus" title="New File"></i>
+            <i class="fa-solid fa-folder-plus" title="New Folder"></i>
+            <i class="fa-solid fa-arrows-rotate" title="Refresh"></i>
+            <i class="fa-solid fa-list-ul" title="Collapse All" id="collapseAllBtn"></i>
+          </div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section-title open" data-toggle="root">
+            <i class="fa-solid fa-chevron-down chev"></i>
+            <span>VISHNU-ANAND-PORTFOLIO</span>
+          </div>
+          <div class="file-tree" id="fileTree"></div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section-title">
+            <i class="fa-solid fa-chevron-right chev"></i>
+            <span>OUTLINE</span>
+          </div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section-title">
+            <i class="fa-solid fa-chevron-right chev"></i>
+            <span>TIMELINE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH VIEW -->
+      <div class="sb-view" data-view="search">
+        <div class="sb-header"><span>SEARCH</span></div>
+        <div class="sb-search-box">
+          <input type="text" id="searchInput" placeholder="Search" />
+          <input type="text" placeholder="Replace" />
+          <div class="search-toggles">
+            <span title="Match Case">Aa</span>
+            <span title="Match Whole Word">ab</span>
+            <span title="Use Regex">.*</span>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults">
+          <div class="search-empty">Type above to search across all files.</div>
+        </div>
+      </div>
+
+      <!-- SOURCE CONTROL VIEW -->
+      <div class="sb-view" data-view="scm">
+        <div class="sb-header"><span>SOURCE CONTROL</span></div>
+        <div class="scm-input">
+          <input type="text" placeholder="Message (press Ctrl+Enter to commit on 'main')" />
+          <button class="scm-commit"><i class="fa-solid fa-check"></i> Commit</button>
+        </div>
+        <div class="scm-section">
+          <div class="scm-title">Changes (3)</div>
+          <div class="scm-item"><span class="scm-name">about.md</span><span class="scm-status M" title="Modified">M</span></div>
+          <div class="scm-item"><span class="scm-name">projects.js</span><span class="scm-status M" title="Modified">M</span></div>
+          <div class="scm-item"><span class="scm-name">README.md</span><span class="scm-status U" title="Untracked">U</span></div>
+        </div>
+        <div class="scm-section">
+          <div class="scm-title">Commit History</div>
+          <div class="scm-commit-item">
+            <i class="fa-solid fa-code-commit"></i>
+            <div>
+              <div>Add VS Code themed portfolio</div>
+              <div class="dim">Vishnu Anand · just now</div>
+            </div>
+          </div>
+          <div class="scm-commit-item">
+            <i class="fa-solid fa-code-commit"></i>
+            <div>
+              <div>Update resume details</div>
+              <div class="dim">Vishnu Anand · 2 hours ago</div>
+            </div>
+          </div>
+          <div class="scm-commit-item">
+            <i class="fa-solid fa-code-commit"></i>
+            <div>
+              <div>Initial commit</div>
+              <div class="dim">Vishnu Anand · 1 day ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUN AND DEBUG VIEW -->
+      <div class="sb-view" data-view="run">
+        <div class="sb-header"><span>RUN AND DEBUG</span></div>
+        <div class="run-section">
+          <button class="run-btn"><i class="fa-solid fa-play"></i> Run portfolio</button>
+          <p class="dim" style="padding:10px 14px;">Show all automatic debug configurations.</p>
+          <div class="run-section-title">VARIABLES</div>
+          <div class="run-row"><span class="dim">name</span><span>"Vishnu Anand"</span></div>
+          <div class="run-row"><span class="dim">role</span><span>"CSE (AI/ML) Student"</span></div>
+          <div class="run-row"><span class="dim">cgpa</span><span>9.15</span></div>
+          <div class="run-row"><span class="dim">leetcode</span><span>500</span></div>
+          <div class="run-section-title">WATCH</div>
+          <div class="run-row"><span class="dim">opportunities</span><span>"open"</span></div>
+        </div>
+      </div>
+
+      <!-- EXTENSIONS VIEW -->
+      <div class="sb-view" data-view="extensions">
+        <div class="sb-header"><span>EXTENSIONS</span></div>
+        <div class="ext-search"><input type="text" placeholder="Search Extensions in Marketplace" /></div>
+        <div class="ext-list">
+          <div class="ext-item">
+            <div class="ext-icon" style="background:#3776ab;">Py</div>
+            <div class="ext-info">
+              <div class="ext-name">Python</div>
+              <div class="ext-desc">IntelliSense, debugging, linting for Python</div>
+              <div class="ext-meta">Microsoft · 100M+ <i class="fa-solid fa-star"></i></div>
+            </div>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background:#f7df1e;color:#000;">JS</div>
+            <div class="ext-info">
+              <div class="ext-name">ES7+ React/Redux</div>
+              <div class="ext-desc">JavaScript &amp; React snippets</div>
+              <div class="ext-meta">dsznajder · 12M+ <i class="fa-solid fa-star"></i></div>
+            </div>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background:#519aba;">Pr</div>
+            <div class="ext-info">
+              <div class="ext-name">Prettier</div>
+              <div class="ext-desc">Opinionated code formatter</div>
+              <div class="ext-meta">Prettier · 45M+ <i class="fa-solid fa-star"></i></div>
+            </div>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background:#cb7c1f;">Gh</div>
+            <div class="ext-info">
+              <div class="ext-name">GitHub Copilot</div>
+              <div class="ext-desc">Your AI pair programmer</div>
+              <div class="ext-meta">GitHub · 25M+ <i class="fa-solid fa-star"></i></div>
+            </div>
+          </div>
+          <div class="ext-item">
+            <div class="ext-icon" style="background:#cb171e;">Cl</div>
+            <div class="ext-info">
+              <div class="ext-name">Claude Code</div>
+              <div class="ext-desc">Anthropic's AI coding assistant</div>
+              <div class="ext-meta">Anthropic · NEW <i class="fa-solid fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Resize handle for sidebar -->
+    <div class="resize-handle vertical" id="sidebarResize"></div>
+
+    <!-- Editor + Tabs -->
+    <section class="editor-area">
+      <div class="tabs" id="tabs"></div>
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <div class="editor-wrap">
+        <div class="editor" id="editor"></div>
+        <div class="minimap" id="minimap"></div>
+      </div>
+
+      <!-- Resize handle for panel -->
+      <div class="resize-handle horizontal" id="panelResize"></div>
+
+      <!-- Bottom Panel -->
+      <div class="panel" id="panel">
+        <div class="panel-tabs">
+          <div class="panel-tab" data-panel="problems">PROBLEMS</div>
+          <div class="panel-tab" data-panel="output">OUTPUT</div>
+          <div class="panel-tab" data-panel="debug">DEBUG CONSOLE</div>
+          <div class="panel-tab active" data-panel="terminal">TERMINAL</div>
+          <div class="panel-tab" data-panel="ports">PORTS</div>
+          <div class="panel-actions">
+            <i class="fa-solid fa-plus" id="termClearBtn" title="Clear Terminal"></i>
+            <i class="fa-solid fa-trash" title="Kill Terminal"></i>
+            <i class="fa-solid fa-xmark" id="panelCloseBtn" title="Close Panel"></i>
+          </div>
+        </div>
+        <div class="panel-content" data-panel="problems">
+          <div class="empty-state">No problems have been detected in the workspace.</div>
+        </div>
+        <div class="panel-content" data-panel="output">
+          <div class="empty-state"><pre>[info] Portfolio bundled successfully ✓
+[info] Listening on http://localhost:8000
+[info] Hot reload enabled</pre></div>
+        </div>
+        <div class="panel-content" data-panel="debug">
+          <div class="empty-state">Debug console is ready.</div>
+        </div>
+        <div class="panel-content active" data-panel="terminal">
+          <div class="terminal" id="terminal">
+            <div class="term-line dim">Welcome to Vishnu's interactive terminal. Type <span class="term-hl">help</span> to see available commands.</div>
+          </div>
+          <form class="term-input-line" id="termForm" autocomplete="off">
+            <span class="term-prompt">vishnu@portfolio</span><span class="term-sep">:</span><span class="term-path" id="termCwd">~</span><span class="term-sep">$</span>
+            <input type="text" id="termInput" autocomplete="off" spellcheck="false" />
+          </form>
+        </div>
+        <div class="panel-content" data-panel="ports">
+          <div class="empty-state">No forwarded ports.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== STATUS BAR ===== -->
+  <div class="status-bar">
+    <div class="sb-left">
+      <span><i class="fa-solid fa-code-branch"></i> main</span>
+      <span><i class="fa-solid fa-cloud-arrow-down"></i> 0 ↓ 0 ↑</span>
+      <span id="statusErrors"><i class="fa-solid fa-circle-xmark"></i> 0</span>
+      <span id="statusWarnings"><i class="fa-solid fa-triangle-exclamation"></i> 0</span>
+    </div>
+    <div class="sb-right">
+      <span id="statusPos">Ln 1, Col 1</span>
+      <span>Spaces: 2</span>
+      <span>UTF-8</span>
+      <span>LF</span>
+      <span id="lang-indicator">Markdown</span>
+      <span><i class="fa-regular fa-bell"></i></span>
+    </div>
+  </div>
+
+  <!-- ===== COMMAND PALETTE ===== -->
+  <div class="palette-overlay" id="paletteOverlay">
+    <div class="palette">
+      <input type="text" id="paletteInput" placeholder="Type the name of a command to run." spellcheck="false" />
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK OPEN ===== -->
+  <div class="palette-overlay" id="quickOpenOverlay">
+    <div class="palette">
+      <input type="text" id="quickOpenInput" placeholder="Search files by name (append : to go to line)" spellcheck="false" />
+      <div class="palette-list" id="quickOpenList"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===== INTELLISENSE POPUP (terminal) ===== -->
+  <div class="intellisense" id="intellisense"></div>
+
+  <!-- ===== AI CHAT PANEL ===== -->
+  <aside class="ai-chat" id="aiChat">
+    <div class="ai-chat-header">
+      <span><i class="fa-solid fa-robot"></i> ASK ABOUT VISHNU</span>
+      <i class="fa-solid fa-xmark" id="aiChatClose" title="Close (Ctrl+I)"></i>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages"></div>
+    <div class="ai-chat-suggestions" id="aiChatSuggestions"></div>
+    <form class="ai-chat-input-form" id="aiChatForm" autocomplete="off">
+      <input type="text" id="aiChatInput" placeholder="Ask anything about Vishnu..." spellcheck="false" />
+      <button type="submit" title="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </aside>
+
+  <!-- ===== CONFETTI CANVAS ===== -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ===== CONTEXT MENU ===== -->
+  <div class="context-menu" id="contextMenu">
+    <div class="cm-item" data-action="open">Open</div>
+    <div class="cm-item" data-action="open-side">Open to the Side</div>
+    <div class="cm-sep"></div>
+    <div class="cm-item" data-action="copy-path">Copy Path</div>
+    <div class="cm-item" data-action="copy-name">Copy File Name</div>
+    <div class="cm-sep"></div>
+    <div class="cm-item disabled">Rename… <span class="cm-key">F2</span></div>
+    <div class="cm-item disabled">Delete <span class="cm-key">Del</span></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
